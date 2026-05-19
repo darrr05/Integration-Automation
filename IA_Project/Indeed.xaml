@@ -1,0 +1,256 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Indeed" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_JobRoles" Type="InArgument(scg:List(x:String))" />
+    <x:Property Name="in_Location" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Indeed_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Indeed" sap:VirtualizedContainerService.HintSize="848.0000000000001,3072" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Chrome: Job Search | Indeed" sap:VirtualizedContainerService.HintSize="518.4,3048.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="8c34b327-0418-4cf2-a0a4-d01e3f457230" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence sap:VirtualizedContainerService.HintSize="484.8,2808.8" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="451.2,2747.2" sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="417.6,2660.8" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_JobRoles]">
+                <ui:ForEach.Body>
+                  <ActivityAction x:TypeArguments="x:String">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="x:String" Name="currentRole" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,2486.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                      <Sequence.Variables>
+                        <Variable x:TypeArguments="sd:DataTable" Name="dt_ExtractedSalaries" />
+                        <Variable x:TypeArguments="sd:DataTable" Name="dt_ExtractedJobs" />
+                      </Sequence.Variables>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'INPUT job-title-autocom…'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382.4,250.4" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="8c34b327-0418-4cf2-a0a4-d01e3f457230" Text="[CurrentRole]" Version="V3">
+                        <uix:NTypeInto.Target>
+                          <uix:TargetAnchorable BrowserURL="sg.indeed.com" CVScreenId="efe709eb-6b0c-4ff7-8b68-762e4ff62131" CvTextArea="505, 334, 294, 21" CvTextArgument="Job title, keywords, or company" CvType="Text" DesignTimeRectangle="502, 304, 341, 75" DesignTimeScaleFactor="1.25" ElementType="InputBox" FuzzySelectorArgument="&lt;webctrl id='text-input-what' tag='INPUT' type='text' class='css-4pnak9 e1jgz0i3' placeholder='Job title, keywords, or company' aaname='' /&gt;" Guid="77611519-2372-4b51-9ff6-f70bcac87ef3" InformativeScreenshot="12dc292fd6cdd904851f94924470e604.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Job Search | Indeed' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                        </uix:NTypeInto.Target>
+                      </uix:NTypeInto>
+                      <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'INPUT location-autocomp…'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382.4,250.4" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="8c34b327-0418-4cf2-a0a4-d01e3f457230" Text="[in_Location]" Version="V3">
+                        <uix:NTypeInto.Target>
+                          <uix:TargetAnchorable BrowserURL="sg.indeed.com" CVScreenId="d140dca9-06a5-4cd5-827e-f6d1403ae42f" CvTextArea="960, 334, 279, 22" CvTextArgument="Country, Town, or MRT Station" CvType="Text" DesignTimeRectangle="957, 304, 341, 75" DesignTimeScaleFactor="1.25" ElementType="InputBox" FuzzySelectorArgument="&lt;webctrl id='text-input-where' tag='INPUT' type='text' class='css-4pnak9 e1jgz0i3' placeholder='Country, Town, or MRT Station' aaname='' /&gt;" Guid="7316aa36-1053-4227-b865-e2126fb29c2c" InformativeScreenshot="0b81a7e760c9ad2f63897e051bdb6c13.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Job Search | Indeed' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                            <uix:TargetAnchorable.Anchors>
+                              <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                <uix:Target DesignTimeRectangle="889, 341, 64, 26" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='&amp;amp;nbsp;' parentid='jobsearch' tag='SPAN' type='' class='' check:innerText='&amp;amp;nbsp;' /&gt;" Guid="7a70cd9f-207f-461d-b64e-bbdfad231cb2" SearchSteps="FuzzySelector" />
+                              </scg:List>
+                            </uix:TargetAnchorable.Anchors>
+                          </uix:TargetAnchorable>
+                        </uix:NTypeInto.Target>
+                      </uix:NTypeInto>
+                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'BUTTON'" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8c34b327-0418-4cf2-a0a4-d01e3f457230" Version="V3">
+                        <uix:NClick.Target>
+                          <uix:TargetAnchorable BrowserURL="sg.indeed.com" CVScreenId="b54c46e2-d3d2-472c-aa89-0d317b718fc4" CvElementArea="1350, 311, 123, 61" CvTextArea="1371, 332, 79, 21" CvTextArgument="Find jobs" CvType="Button" DesignTimeRectangle="1353, 314, 117, 55" DesignTimeScaleFactor="1.25" ElementType="Button" FuzzySelectorArgument="&lt;webctrl tag='BUTTON' type='submit' class='yosegi-InlineWhatWhere-primaryButton' aaname='Find jobs' check:innerText='Find jobs' /&gt;" Guid="cc49e281-d692-4a7e-9cf6-b962c7fcc1d9" InformativeScreenshot="8ed03ba292451847f1e25c86422a43d8.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Job Search | Indeed' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                        </uix:NClick.Target>
+                      </uix:NClick>
+                      <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[dt_ExtractedJobs]" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Jobs'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='Jobs Url'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;true&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataNextLink' /&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='fulltext' name2='Column1' attr2='href'&gt;&lt;webctrl tag='li' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='table' idx='1' /&gt;&lt;webctrl tag='tbody' idx='1' /&gt;&lt;webctrl tag='tr' idx='1' /&gt;&lt;webctrl tag='td' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='h2' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NExtractData_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="8c34b327-0418-4cf2-a0a4-d01e3f457230" Version="V4">
+                        <uix:NExtractData.NextLink>
+                          <uix:TargetAnchorable BrowserURL="sg.indeed.com/jobs" DesignTimeRectangle="716, 351, 52, 55" DesignTimeScaleFactor="1.25" FullSelectorArgument="&lt;webctrl aria-label='Next Page' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-label='Next Page' tag='A' type='' class='css-17ffcjx e71d0lh0' aaname='' /&gt;" Guid="65c8d91b-8e58-46d2-b3ea-3ec4c81e14c4" ScopeSelectorArgument="&lt;html app='chrome.exe' title='3,000+ Software Engineer Jobs, Employment in Singapore January 24, 2025| Indeed' /&gt;" SearchSteps="FuzzySelector" Version="V4" Visibility="Interactive">
+                            <uix:TargetAnchorable.Anchors>
+                              <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                <uix:Target DesignTimeRectangle="727, 364, 30, 30" ElementType="Icon" FullSelectorArgument="&lt;webctrl aria-role='img' css-selector='body&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;nav&amp;gt;ul&amp;gt;li&amp;gt;a&amp;gt;svg' idx='2' parentid='jobsearch-JapanPage' tag='svg' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-role='img' type='' class='css-1f4rn1b eac13zx0' parentid='jobsearch-JapanPage' tag='svg' aaname='' /&gt;" Guid="a3d36971-2c25-4b94-910f-0e30c91daa16" SearchSteps="FuzzySelector" />
+                              </scg:List>
+                            </uix:TargetAnchorable.Anchors>
+                          </uix:TargetAnchorable>
+                        </uix:NExtractData.NextLink>
+                        <uix:NExtractData.Target>
+                          <uix:TargetAnchorable BrowserURL="https://sg.indeed.com/jobs?q=Software+Developer&amp;l=Singapor&amp;radius=10&amp;start=980&amp;vjk=97aaa89f09bae3c7" DesignTimeRectangle="239, -5592, 587, 5908" DesignTimeScaleFactor="1.25" ElementType="List" FullSelectorArgument="&lt;webctrl parentid='mosaic-provider-jobcards' tag='UL' /&gt;" Guid="9e4b9955-2e4d-4a02-8c27-ae0a3a597ba9" InformativeScreenshot="3f9f7f6c6774041212a507b9990ff8d1.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='1,000+ Software Developer Jobs, Employment in Singapore January 24, 2025| Indeed' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                        </uix:NExtractData.Target>
+                      </uix:NExtractData>
+                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Salary guide'" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8c34b327-0418-4cf2-a0a4-d01e3f457230" Version="V4">
+                        <uix:NClick.Target>
+                          <uix:TargetAnchorable BrowserURL="sg.indeed.com/jobs" CVScreenId="4693d26b-48df-42ac-90ef-227b470f8bd6" CvTextArea="460, 226, 100, 21" CvTextArgument="Salary guide" CvType="Text" DesignTimeRectangle="462, 182, 99, 85" DesignTimeScaleFactor="1.25" ElementType="Text" FuzzySelectorArgument="&lt;webctrl id='FindSalaries' tag='A' type='' class='css-p2fq43 e19afand0' aaname='Salary guide' check:innerText='Salary guide' /&gt;" Guid="abaf731c-a741-4519-a646-04675f67eae0" InformativeScreenshot="dc665c0c89ddf4754d865cead61ef683.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='3,000+ Software Engineer Jobs, Employment in Singapore January 24, 2025| Indeed' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                        </uix:NClick.Target>
+                      </uix:NClick>
+                      <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'INPUT job-title-autocom…'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382.4,250.4" sap2010:WorkflowViewState.IdRef="NTypeInto_3" ScopeIdentifier="8c34b327-0418-4cf2-a0a4-d01e3f457230" Text="[CurrentRole]" Version="V3">
+                        <uix:NTypeInto.Target>
+                          <uix:TargetAnchorable BrowserURL="sg.indeed.com/career/salaries" CVScreenId="50976a7d-bc82-45ad-abba-d02f0c2d0955" CvElementArea="359, 560, 597, 59" CvType="InputBox" DesignTimeRectangle="364, 562, 590, 55" DesignTimeScaleFactor="1.25" ElementType="InputBox" FuzzySelectorArgument="&lt;webctrl id='input-title-autocomplete' tag='INPUT' type='' class='css-1rv184k e1jgz0i3' placeholder='Job title' aaname='' /&gt;" Guid="351377d4-43cf-4c0b-861c-be860edc5acf" InformativeScreenshot="91451465a565e96689d1d7643adb180f.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Salaries | Indeed' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                            <uix:TargetAnchorable.Anchors>
+                              <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                <uix:Target CVScreenId="50976a7d-bc82-45ad-abba-d02f0c2d0955" CvTextArea="361, 534, 56, 18" CvTextArgument="What" CvType="Text" DesignTimeRectangle="364, 527, 52, 30" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='css-ddheu4 es2vvo70' aaname='What' check:innerText='What' /&gt;" Guid="3c446c11-873c-4487-b533-53a93fc72ab5" SearchSteps="FuzzySelector, CV" />
+                              </scg:List>
+                            </uix:TargetAnchorable.Anchors>
+                          </uix:TargetAnchorable>
+                        </uix:NTypeInto.Target>
+                      </uix:NTypeInto>
+                      <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'INPUT location-autocomp…'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382.4,250.4" sap2010:WorkflowViewState.IdRef="NTypeInto_4" ScopeIdentifier="8c34b327-0418-4cf2-a0a4-d01e3f457230" Text="[in_Location]" Version="V3">
+                        <uix:NTypeInto.Target>
+                          <uix:TargetAnchorable BrowserURL="sg.indeed.com/career/salaries" DesignTimeRectangle="964, 562, 425, 55" DesignTimeScaleFactor="1.25" ElementType="InputBox" FuzzySelectorArgument="&lt;webctrl id='input-location-autocomplete' tag='INPUT' type='' class='css-1tljng6 e1jgz0i3' placeholder='Location' aaname='' /&gt;" Guid="9cc75db7-8ff8-4ddd-841c-c965c76962bf" InformativeScreenshot="a412a491dd4c8b5a59f53b47507d3f61.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Salaries | Indeed' /&gt;" SearchSteps="FuzzySelector" Version="V4" Visibility="Interactive">
+                            <uix:TargetAnchorable.Anchors>
+                              <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                <uix:Target CVScreenId="779a492b-9db3-428c-97cb-136a0738176c" CvTextArea="961, 534, 67, 18" CvTextArgument="Where" CvType="Text" DesignTimeRectangle="964, 527, 64, 30" ElementType="Text" FuzzySelectorArgument="&lt;webctrl parentid='form-field-location-ac' tag='LABEL' type='' class='css-ddheu4 es2vvo70' aaname='Where' check:innerText='Where' /&gt;" Guid="a0978e48-d974-4d72-a9f9-83237e6d1fcb" SearchSteps="FuzzySelector, CV" />
+                              </scg:List>
+                            </uix:TargetAnchorable.Anchors>
+                          </uix:TargetAnchorable>
+                        </uix:NTypeInto.Target>
+                      </uix:NTypeInto>
+                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Search'" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NClick_3" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8c34b327-0418-4cf2-a0a4-d01e3f457230" Version="V4">
+                        <uix:NClick.Target>
+                          <uix:TargetAnchorable BrowserURL="sg.indeed.com/career/salaries" CVScreenId="50976a7d-bc82-45ad-abba-d02f0c2d0955" CvElementArea="1396, 560, 109, 59" CvTextArea="1416, 580, 68, 20" CvTextArgument="Search" CvType="Button" DesignTimeRectangle="1398, 562, 106, 55" DesignTimeScaleFactor="1.25" FuzzySelectorArgument="&lt;webctrl type='' class='css-1dy8le7 eu4oa1w0' parentid='__next' tag='DIV' aaname='' check:innerText='Search' /&gt;" Guid="d7bce6d4-79c3-477b-831b-d45bd5d997af" InformativeScreenshot="e8ddb6a45e1c95b19cd59283ab24c384.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Salaries | Indeed' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                        </uix:NClick.Target>
+                      </uix:NClick>
+                      <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[dt_ExtractedSalaries]" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='false' IsScrollEnabled='true'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Average base salary'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NExtractData_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="8c34b327-0418-4cf2-a0a4-d01e3f457230" Version="V4">
+                        <uix:NExtractData.Target>
+                          <uix:TargetAnchorable BrowserURL="https://sg.indeed.com/career/business-development-manager/salaries?from=top_sb" DesignTimeRectangle="319, -85, 1280, 2378" DesignTimeScaleFactor="1.25" FullSelectorArgument="&lt;webctrl class='content-items' parentid='salaries-page' tag='DIV' /&gt;" Guid="c6d03e73-adc7-4825-807b-75e695084e5e" InformativeScreenshot="c201dcb92010bc4248fbed405fcd48a9.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Business development manager salary in Singapore' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                        </uix:NExtractData.Target>
+                      </uix:NExtractData>
+                      <ui:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[dt_ExtractedJobs]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="382.4,148" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[currentRole + &quot; Companies_Indeed&quot;]" WorkbookPath="JobSalaries_Indeed.xls" />
+                      <ui:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[dt_ExtractedSalaries]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="382.4,148" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="[currentRole + &quot; Salaries_Indeed&quot;]" WorkbookPath="JobSalaries_Indeed.xls" />
+                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Home'" sap:VirtualizedContainerService.HintSize="382.4,180.8" sap2010:WorkflowViewState.IdRef="NClick_4" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8c34b327-0418-4cf2-a0a4-d01e3f457230" Version="V4">
+                        <uix:NClick.Target>
+                          <uix:TargetAnchorable BrowserURL="sg.indeed.com/career/business-development-manager/salaries" CVScreenId="8c04d037-f87c-4262-b29f-3f379d1458e8" CvTextArea="207, 227, 51, 15" CvTextArgument="Home" CvType="Text" DesignTimeRectangle="209, 182, 49, 85" DesignTimeScaleFactor="1.25" ElementType="Text" FuzzySelectorArgument="&lt;webctrl id='FindJobs' tag='A' type='' class='css-p2fq43 e19afand0' aaname='Home' check:innerText='Home' /&gt;" Guid="a7de9e21-75fb-4812-9396-e1b34bc3f78b" InformativeScreenshot="392112a5e88203f8e16974e4965ea92c.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Business development manager salary in Singapore' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                        </uix:NClick.Target>
+                      </uix:NClick>
+                    </Sequence>
+                  </ActivityAction>
+                </ui:ForEach.Body>
+              </ui:ForEach>
+            </Sequence>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAJHSURBVFhHxZe/TsMwEIf7CH2EPkJnJiZWEOy0OwNssFEJ9nYHVJgQA7DAwkJZYIIOTHQpU1mQIpUFJnOf60BobCdOIvFJpySO7fv5/CeXWl6UUnWxtlhfbCgWicVwTxnvWmJ106w80llDrCeWdJgHxDRMN+FIY0bcpaeSdE2X+ZFGjHqsm1cDfeWLhlRsmgZebp8marN3r1a2b9TixpW+Hl+/qOjj09RIQZ9N48aOVMgcOY5xWFs40Nf23uBHSGP1VDXWTtXl3aupncIdCXnBnHudd44eVX3pRO3KNZraR4pAhHB1gI/0LpFC74Lb6j2o5vq5Gk+mpsTPcPRu7qz8XZhSQOidMHKcz48aMZ6RZvE7FfJwPCtLM36b6pAmnbPQ4nWAMe/UC6QXO2funejO58Le2h/8OI8NQYFwsNURwPFqhfDuHj6ap1+arYuUAKwAbW/4O+LctuiWd25SzpmmAvQRwEfECvvbBpGZF9A9ezZvgxgiwPqRYRv5VjiRQSAHUYmdECHASsY+rgynANdJF4NArH890jugaBScU5BF8hzACgrQU+BchD4qEqAXoXMb+qhIgN6GzoPIR0UCWgjgKA5eBxUJmH2W5YakM4gKBPS1c5AH7+fYRgUC/mZGUhAUhZICZp/iJFKYmZIlKSHAnpKBvMidjpOixc7JE6OPL/PGC33703OpkCstxyGJCdlwztHTpz8tj5GK//djEiMNWBPB29MCfRT/WZXGRCP0uOZgw3HYqH1IZ0SEYxsxvt9z6uQcca32Da/kWDrF0cmbAAAAAElFTkSuQmCC" InformativeScreenshot="681b8c371f3284d5b646a98b86ff532a.jpg" Selector="&lt;html app='chrome.exe' title='Job Search | Indeed' /&gt;" Title="Job Search | Indeed" Url="https://sg.indeed.com/?from=gnav-title-webapp" Version="V1" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

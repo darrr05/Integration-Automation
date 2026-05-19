@@ -1,0 +1,218 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Glassdoor" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_JobRoles" Type="InArgument(scg:List(x:String))" />
+    <x:Property Name="in_Location" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>Glassdoor_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Activities.System.Collections.Filters</x:String>
+      <x:String>UiPath.Activities.System.Collections</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Glassdoor" sap:VirtualizedContainerService.HintSize="848.0000000000001,2461.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Chrome: Company Salaries | Glassdoor" sap:VirtualizedContainerService.HintSize="484.8,2438.4" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="8f1794f3-7653-459b-87b4-5e471ee9a61b" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="451.2,2198.4" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="417.6,2136.8" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_JobRoles]">
+              <ui:ForEach.Body>
+                <ActivityAction x:TypeArguments="x:String">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:String" Name="currentRole" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,1962.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="sd:DataTable" Name="dt_ExtractedSalaries" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="dt_ExtractedJobs" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="dt_AverageSalary" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'INPUT job-title-autocom…'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382.4,250.4" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="8f1794f3-7653-459b-87b4-5e471ee9a61b" Text="[CurrentRole]" Version="V3">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="https://www.glassdoor.sg/Salaries/index.htm" CvTextArea="465, 695, 111, 17" CvTextArgument="Your job title" CvType="Text" DesignTimeRectangle="446, 665, 383, 80" DesignTimeScaleFactor="1.25" ElementType="InputBox" FullSelectorArgument="&lt;webctrl id='job-title-autocomplete' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='job-title-autocomplete' tag='INPUT' type='' class='autocomplete_autocompleteInput__Z6YWt AutocompleteStyles_autocomplete__5PGYN' aaname='' /&gt;" Guid="47755028-019b-43aa-8af2-02c5c0bda7fe" InformativeScreenshot="dd1cfbedd85f2a60c321aa2a9c2fdd8d.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Company Salaries | Glassdoor' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive" />
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'INPUT location-autocomp…'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382.4,250.4" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="8f1794f3-7653-459b-87b4-5e471ee9a61b" Text="[in_Location]" Version="V3">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="https://www.glassdoor.sg/Salaries/index.htm" CvTextArea="848, 693, 77, 18" CvTextArgument="Location" CvType="Text" DesignTimeRectangle="829, 665, 275, 80" DesignTimeScaleFactor="1.25" ElementType="InputBox" FullSelectorArgument="&lt;webctrl id='location-autocomplete' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='location-autocomplete' tag='INPUT' type='' class='autocomplete_autocompleteInput__Z6YWt LocationAutocomplete_locationAutocomplete__9jiAF' aaname='' /&gt;" Guid="749385e8-dfac-4161-b7e8-93d703cc2d7a" InformativeScreenshot="a3636cc146b82fc33c1cfb60d25a7878.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Company Salaries | Glassdoor' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive" />
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'BUTTON'" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8f1794f3-7653-459b-87b4-5e471ee9a61b" Version="V3">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="https://www.glassdoor.sg/Salaries/index.htm" CvElementArea="1103, 663, 82, 82" CvType="Button" DesignTimeRectangle="1104, 665, 80, 80" DesignTimeScaleFactor="1.25" ElementType="Button" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;form&amp;gt;div&amp;gt;button' tag='BUTTON' type='submit' /&gt;" FuzzySelectorArgument="&lt;webctrl class='HeroSearch_searchButton__33N2u' tag='BUTTON' type='submit' aaname='' /&gt;" Guid="f1a44b6e-a8a2-46f1-a32c-f7df72d4d495" InformativeScreenshot="cd189c69972c145a6a27935e93935dc5.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Company Salaries | Glassdoor' /&gt;" SearchSteps="FuzzySelector, CV" Version="V2" Visibility="Interactive" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[dt_AverageSalary]" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Average base pay'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NExtractData_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="8f1794f3-7653-459b-87b4-5e471ee9a61b" Version="V4">
+                      <uix:NExtractData.Target>
+                        <uix:TargetAnchorable BrowserURL="https://www.glassdoor.sg/Salaries/junior-data-analyst-salary-SRCH_KO0,19.htm" DesignTimeRectangle="374, 534, 750, 214" DesignTimeScaleFactor="0.9375" FullSelectorArgument="&lt;webctrl class='undefined' parentid='__next' tag='DIV' /&gt;" Guid="5d7f2b6b-60af-4ca9-82b7-36de8472ae06" InformativeScreenshot="958d6c46bb000cc9824c1a9b5d67ed34.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Salary: Junior Data Analyst in Singapore 2025 | Glassdoor' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                      </uix:NExtractData.Target>
+                    </uix:NExtractData>
+                    <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[dt_ExtractedSalaries]" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Job Title (Location)'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='Total (Base | Additional)'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column2' Name='Years of Experience'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column3' Name='Datetime posted'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='tr' /&gt;&lt;/row&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='tr' /&gt;&lt;webctrl tag='td' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column1' attr='fulltext'&gt;&lt;webctrl tag='tr' /&gt;&lt;webctrl tag='td' idx='2' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column2' attr='fulltext'&gt;&lt;webctrl tag='tr' /&gt;&lt;webctrl tag='td' idx='3' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column3' attr='fulltext'&gt;&lt;webctrl tag='tr' /&gt;&lt;webctrl tag='td' idx='4' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NExtractData_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="8f1794f3-7653-459b-87b4-5e471ee9a61b" Version="V4">
+                      <uix:NExtractData.Target>
+                        <uix:TargetAnchorable BrowserURL="https://www.glassdoor.sg/Salaries/singapore-software-engineer-salary-SRCH_IL.0,9_KO10,27.htm" DesignTimeRectangle="180, 543, 998, 1020" DesignTimeScaleFactor="1.25" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tag='TBODY' /&gt;" Guid="3ceedef3-26cc-44ad-a816-100615866136" InformativeScreenshot="aa76f54a44107db0f8cb051e466b96a6.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Salary: Software Engineer in Singapore 2025 | Glassdoor' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                      </uix:NExtractData.Target>
+                    </uix:NExtractData>
+                    <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[dt_ExtractedJobs]" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Job Companies'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='Job Companies Url'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;true&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column2' Name='Jobs Open'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataNextLink' /&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='div' idx='3' /&gt;&lt;webctrl tag='section' idx='2' /&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/row&gt;&lt;column exact='1' name='Column0' attr='fulltext' name2='Column1' attr2='href'&gt;&lt;webctrl tag='div' idx='3' /&gt;&lt;webctrl tag='section' idx='2' /&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column2' attr='fulltext'&gt;&lt;webctrl tag='div' idx='3' /&gt;&lt;webctrl tag='section' idx='2' /&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='button' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NExtractData_3" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="8f1794f3-7653-459b-87b4-5e471ee9a61b" Version="V4">
+                      <uix:NExtractData.NextLink>
+                        <uix:TargetAnchorable BrowserURL="glassdoor.sg/Salaries/singapore-software-developer-salary-SRCH_IL.0,9_KO10,28.htm" CVScreenId="963ddcba-1da6-4b13-9b15-69016a5351e8" CvElementArea="944, 539, 22, 24" CvType="ArrowButton" DesignTimeRectangle="944, 539, 22, 23" DesignTimeScaleFactor="0.9375" ElementType="Icon" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;nav&amp;gt;ol&amp;gt;li&amp;gt;button&amp;gt;svg' idx='2' parentid='popular-companies-list' tag='svg' /&gt;" FuzzySelectorArgument="&lt;webctrl type='' class='pagination_Chevron__9Eauq' parentid='popular-companies-list' tag='svg' aaname='' /&gt;" Guid="f933bb83-3b9c-4a80-a686-e548424935b9" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Salary: Software Developer in Singapore 2025 | Glassdoor' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                      </uix:NExtractData.NextLink>
+                      <uix:NExtractData.Target>
+                        <uix:TargetAnchorable BrowserURL="https://www.glassdoor.sg/Salaries/singapore-software-developer-salary-SRCH_IL.0,9_KO10,28.htm" DesignTimeRectangle="374, -982, 750, 1679" DesignTimeScaleFactor="0.9375" FullSelectorArgument="&lt;webctrl id='popular-companies-list' tag='DIV' /&gt;" Guid="533c8b38-bf9e-4a6f-b6e1-0da7430fa109" InformativeScreenshot="832751a24fe59eae779497d02f67a619.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Salary: Software Developer in Singapore 2025 | Glassdoor' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                      </uix:NExtractData.Target>
+                    </uix:NExtractData>
+                    <ui:MergeDataTable Destination="[dt_ExtractedSalaries]" DisplayName="Merge Data Table" sap:VirtualizedContainerService.HintSize="382.4,166.4" sap2010:WorkflowViewState.IdRef="MergeDataTable_1" MissingSchemaAction="Add" Source="[dt_AverageSalary]" />
+                    <ui:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[dt_ExtractedJobs]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="382.4,148" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[currentRole + &quot; Companies_Glassdoor&quot;]" WorkbookPath="JobSalaries_Glassdoor.xls" />
+                    <ui:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[dt_ExtractedSalaries]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="382.4,148" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="[currentRole + &quot; Salaries_Glassdoor&quot;]" WorkbookPath="JobSalaries_Glassdoor.xls" />
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Salaries'" sap:VirtualizedContainerService.HintSize="382.4,180.8" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="8f1794f3-7653-459b-87b4-5e471ee9a61b" Version="V4">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="glassdoor.sg/Salaries/software-developer-salary-SRCH_KO0,18_P2.htm" CVScreenId="92bade05-a0b1-4120-9275-81906884aad3" CvTextArea="1046, 204, 53, 13" CvTextArgument="Salaries" CvType="Text" DesignTimeRectangle="1048, 182, 52, 60" DesignTimeScaleFactor="0.9375" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Salaries' parentid='ContentNav' tag='A' type='' class='' check:innerText='Salaries' /&gt;" Guid="8a3c4e28-dc2e-4c84-8eeb-a4d56a71c1b6" InformativeScreenshot="7c3ea17e1a2d8995283247352e84d39f.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Salary: Software Developer in Singapore 2025 | Glassdoor' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ForEach.Body>
+            </ui:ForEach>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="162, 8, 1650, 1032" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABGdBTUEAALGPC/xhBQAABRlJREFUaEPtmGtMm1UYx6e7OHTizJa4RDMvmYmf9MPEabzEaKJ+Mn7QuA8mU+M6hG1u040NUXEwNt2i0cwLcVNHSyvlKneCMDbu4zoYlzGucm1h0FJoKW35+zyHUaqB5n2xpS72vzzZm5fT95zfec95zv95V+Amlx/A1/ID+Fp+AF/LDyBF0w47JmxWGKxmjE9bYLFPw+5w3Pjrv5PXARwzMxiZMuHKWD+KBltRqruGVsMghi0mTBKU1WGjNg7M3GgvV14HsNPgWgwD+LW9FKEVKrxT8jP2VqrxeX06fmq7iIKBZvROXIfZNr0kCK8D8PIp07UjrDoRW1KOYG38+1gXH4p7tPuxLesYgsvjoOooQ8NoH4y0xBhYjpYFgJfNoWotHko+jJVKBW6NU2A1xZ3q3bg38SCBRCOiNgXl+nYBIedNeB3ARpu1YbQX3zTn45X8r/EgQdyl2YNVBLIi7j2C2YkAVQiCMqPxSV2q2CtTtMmlQizLJu6fHEPBYDNOXsnFzrJzeCn/KzycGo5AzW7cQgAct8eH4KnsGGi7qzBkNorfSZHXAXgYU3YbRqcm0EObtXlsAPn9TWK2t2UfwxrVLueb4LdzuCYJFfoOsfSkyOsA/9QM/eN1zvsiuFyJjb/tw0raDwyxMWE/Xj//PdJ6agW0FEkC4E75ABqgpdBjGkHX+LDb6KY2w5Zxkec5+Jrv8d86KTrG9WJffEwbd3NSGNYogwVAoHoPnsv9Auco5fJhJ0WSAGz0OmtGekTePtGYhaOUw91FTEMWzWId2oxDIvia77m24SX0asG32KT90AnA6TWIMtIZ6sejAPw6U3pq8FbxGTybcwJBGVFu4+ns44isS0PJUJsIvuZ7rm22ZhylNR+GdepQ5xJiAL4fe7UIZk8C8MN49p+gVLeeUuBq5S63wYN6t/QX5PQ1iuBrvufaZhUFnwmcgXjwXgfgh/LDuZO5DhcLPm13FJ9Fdl+DCL7mewu1dQ0/wGLyA/gBFtf/B2Aujc46ydk0yI5S2GMlG7L5gbgC5FBwEcNpdP53Cwc/m/vgvjwKwAdZUnc1tl+IxZNUhDyWHiniUYpH0iKEp1+rmp/hOYBcOgO4jIyoTaUTNsr5u8WCC5w3L/wo+vKoF2IrUTXche9aCxF5+XeE1yaLOELOUUH2+IW8k7hb88HfAN6mWS8cbEEjVVqJNKBPyTpwe3fxWX0aTrcU4hL15VE3OkPenM1c7+So04xxcHHOFiOEal1+C3MAAeTtFWVxBN0pCnodmTlu3z6ucxv8bO7DaLWIPqVIEsBC4s8iIxYT1J0VeO38aWxI2CcGz76eXeVHVQnoNOlhlbgUlipZAFa7HTqqlrpMw8IO8ybl2X+ATNltqllHyf9vSQnHqaY8jFknJVdWS5UsgCGzAZrOSvFJhEvD53O/xObkQ2ID88xzbNIewPaLsUj/s15YYu8OXyYAf99RlMfh8cwoUf7NWuFZN8mD30DV1Yt5p4Sfv0Z1gNxPJEuRLADORM/kHKc6NthphdkaB1L+vp+W0ctUrMc0ZIrNzWvf27PPkgcw0iUKmgBKk5wq71CH4D7KPnzvwKUEkS45m5ipjFyOwbNkAbQZdThYrcUbRT9gR8lZ7K3UIPpypvhsWKxrE59PlmPZuEoWwPWpCfwx0IQM2qDFVCpeNQxBTznebLeKg8fbGWchyQLgE3mUUiMfTsZps0c/ky9VsgD+i/ID+Fp+AF/LD+Br3eQAwF8sx/kVz6mtsgAAAABJRU5ErkJggg==" InformativeScreenshot="8d704044893ad5986f083abc8b221eae.jpg" Selector="&lt;html app='chrome.exe' title='Company Salaries | Glassdoor' /&gt;" Title="New Tab" Url="https://www.glassdoor.sg/Salaries/index.htm" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

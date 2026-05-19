@@ -1,0 +1,196 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="CareersFutureSG" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_JobRoles" Type="InArgument(scg:List(x:String))" />
+    <x:Property Name="in_Location" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>CareersFutureSG_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="CareersFutureSG" sap:VirtualizedContainerService.HintSize="848.0000000000001,1557.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Chrome: MyCareersFuture Singapore | Find jobs in Singapore that match your skills" sap:VirtualizedContainerService.HintSize="487.2,1534.4" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="0b48442c-e7e0-49ed-b7ec-8de296575416" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="453.6,1254.4" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="417.6,1192.8" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_JobRoles]">
+              <ui:ForEach.Body>
+                <ActivityAction x:TypeArguments="x:String">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:String" Name="currentRole" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,1018.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="sd:DataTable" Name="dt_ExtractedSalaries" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="dt_ExtractedJobs" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="dt_ExtractedAverage" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="dt_ExtractedUrl" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'INPUT job-title-autocom…'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382.4,250.4" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="0b48442c-e7e0-49ed-b7ec-8de296575416" Text="[CurrentRole]" Version="V3">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="mycareersfuture.gov.sg" CVScreenId="51bd4ae8-5d55-4922-ac26-0f7bffb83df5" CvTextArea="299, 477, 318, 27" CvTextArgument="Search Job by Title or Keyword" CvType="Text" DesignTimeRectangle="249, 458, 506, 62" DesignTimeScaleFactor="1.25" ElementType="InputBox" FuzzySelectorArgument="&lt;webctrl id='search-text' tag='INPUT' type='text' class='react-autosuggest__input react-autosuggest__input--focused' placeholder='Search Job by Title or Keyword' aaname='' /&gt;" Guid="b930368f-5515-443e-95e9-3b334adf6dbc" InformativeScreenshot="2133ff1bb6b90c4eee93ebaf3013273b.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='MyCareersFuture Singapore | Find jobs in Singapore that match your skills' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'BUTTON'" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="0b48442c-e7e0-49ed-b7ec-8de296575416" Version="V3">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="mycareersfuture.gov.sg" CVScreenId="49220502-adc4-46db-9bf4-ab5bd9e0bc4e" CvElementArea="1524, 455, 149, 67" CvType="Button" DesignTimeRectangle="1527, 458, 141, 62" DesignTimeScaleFactor="1.25" ElementType="Button" FuzzySelectorArgument="&lt;webctrl id='search-button' tag='BUTTON' type='' class='w-100 tc f4 ba bw0 pointer br0-l br2 bg-brand-sec white SearchButton__search___2ZLqp' aaname='' /&gt;" Guid="b895dd34-c931-46ce-a0eb-ccc7405c95c9" InformativeScreenshot="d0cb8624a2147817dc9ce1fcb9abf131.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='MyCareersFuture Singapore | Find jobs in Singapore that match your skills' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                          <uix:TargetAnchorable.PointOffset>
+                            <uix:PointOffset X="1" Y="1" />
+                          </uix:TargetAnchorable.PointOffset>
+                        </uix:TargetAnchorable>
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[dt_ExtractedJobs]" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Job Companies'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column1' Name='Job Companies Url'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;true&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column2' Name='Salary'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column3' Name='Per'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataNextLink' /&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;/row&gt;&lt;column exact='1' name='Column0' attr='fulltext' name2='Column1' attr2='href'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='section' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column2' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='span' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Column3' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='span' idx='3' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NExtractData_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="0b48442c-e7e0-49ed-b7ec-8de296575416" Version="V4">
+                      <uix:NExtractData.NextLink>
+                        <uix:TargetAnchorable BrowserURL="mycareersfuture.gov.sg/search" CVScreenId="73337310-cb9a-4601-8092-a020ca2fb8bf" CvElementArea="1269, 817, 22, 24" CvType="ArrowButton" DesignTimeRectangle="1255, 807, 49, 41" DesignTimeScaleFactor="1.25" ElementType="Button" FullSelectorArgument="&lt;webctrl aria-label='Next' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-label='Next' tag='BUTTON' type='' class='f5-5 pv2 ph3 mh1 dib black-80 hover-bg-white pointer' aaname='❯' check:innerText='❯' /&gt;" Guid="99688912-9c14-4af9-9097-1546f0d368df" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search results | MyCareersFuture Singapore' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                      </uix:NExtractData.NextLink>
+                      <uix:NExtractData.Target>
+                        <uix:TargetAnchorable BrowserURL="https://www.mycareersfuture.gov.sg/search?search=Software%20Engineer&amp;sortBy=relevancy&amp;page=0" DesignTimeRectangle="669, 592, 1040, 5426" DesignTimeScaleFactor="1.25" FullSelectorArgument="&lt;webctrl class='card-list' parentid='react-root' tag='DIV' /&gt;" Guid="a9a0800a-8ed0-4e58-bdd7-96dc4b6c50fb" InformativeScreenshot="cf025f2414bb70fd4cc5e67737e50004.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search results | MyCareersFuture Singapore' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                      </uix:NExtractData.Target>
+                    </uix:NExtractData>
+                    <ui:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[dt_ExtractedJobs]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="382.4,148" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[currentRole + &quot; Companies_Salaries_CareersFutureSG&quot;]" WorkbookPath="JobSalaries_CareersFutureSG.xls" />
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Home'" sap:VirtualizedContainerService.HintSize="382.4,180.8" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="0b48442c-e7e0-49ed-b7ec-8de296575416" Version="V4">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="mycareersfuture.gov.sg/search" CVScreenId="21e9aebc-c657-4a4a-bc6d-bfe5a3750310" CvTextArea="937, 329, 112, 22" CvTextArgument="Search Jobs" CvType="Text" DesignTimeRectangle="919, 306, 151, 68" DesignTimeScaleFactor="1.25" ElementType="Text" FuzzySelectorArgument="&lt;webctrl id='navbar-search-jobs' tag='A' type='' class='f5 fw6 black-60 no-underline pv3 ph3 ph3-ns relative dn dib-l BrowserMenu__browser-menu-item___3Mdpt BrowserMenu__active___XL1dY' aaname='Search Jobs' check:innerText='Search Jobs' /&gt;" Guid="a61e4a1e-e957-440d-8f02-0f7391a9dc3d" InformativeScreenshot="b527ada6d9a2742c7a5fa35bd11c0e40.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Search results | MyCareersFuture Singapore' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ForEach.Body>
+            </ui:ForEach>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="e7b4cd609564c4100c6a296bf9974641.jpg" Selector="&lt;html app='chrome.exe' title='MyCareersFuture Singapore | Find jobs in Singapore that match your skills' /&gt;" Title="MyCareersFuture Singapore | Find jobs in Singapore that match your skills" Url="https://www.mycareersfuture.gov.sg/" Version="V1" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

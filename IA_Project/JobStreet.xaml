@@ -1,0 +1,265 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="JobStreet" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_JobRoles" Type="InArgument(scg:List(x:String))" />
+    <x:Property Name="in_Location" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>JobStreet_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="JobStreet" sap:VirtualizedContainerService.HintSize="848.0000000000001,3697.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Chrome: Jobs in Singapore - Search Job Vacancies - Career | Jobstreet" sap:VirtualizedContainerService.HintSize="528,3674.4" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="f7ccf205-5fb8-4985-9023-64e23571a771" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="494.4,3434.4" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="417.6,3372.8" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_JobRoles]">
+              <ui:ForEach.Body>
+                <ActivityAction x:TypeArguments="x:String">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:String" Name="currentRole" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="416,3198.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="sd:DataTable" Name="dt_ExtractedSalaries" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="dt_ExtractedJobs" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="dt_ExtractedAverage" />
+                      <Variable x:TypeArguments="sd:DataTable" Name="dt_ExtractedUrl" />
+                    </Sequence.Variables>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'INPUT job-title-autocom…'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382.4,250.4" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="f7ccf205-5fb8-4985-9023-64e23571a771" Text="[CurrentRole]" Version="V3">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="sg.jobstreet.com" CVScreenId="a92172c5-529b-4e75-944e-86956baaa283" CvElementArea="369, 436, 350, 64" CvType="InputBox" DesignTimeRectangle="371, 438, 346, 60" DesignTimeScaleFactor="1.25" ElementType="InputBox" FuzzySelectorArgument="&lt;webctrl id='keywords-input' tag='INPUT' type='text' class='snwpn00 snwpn01 snwpn06 snwpn07 snwpn0c l1r118p l1r118b7 l1r118a3 l1r11863 l1r1185 l1r1185f _118d2og0 _118d2og1 _1l99f880 _1l99f881 _1l99f8822 _1l99f88i _1l99f8826 _1l99f8818  l1r11833' placeholder='Enter Keywords' aaname='What' /&gt;" Guid="4f826466-0c78-449a-b99e-d4cb0e082f8b" InformativeScreenshot="702cc0381494e086d60b931467f1fa0e.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Jobs in Singapore - Search Job Vacancies - Career | Jobstreet' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target CVScreenId="a92172c5-529b-4e75-944e-86956baaa283" CvTextArea="369, 400, 60, 20" CvTextArgument="What" CvType="Text" DesignTimeRectangle="371, 403, 56, 15" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='LABEL' type='' class='' aaname='' check:innerText='What' /&gt;" Guid="2bc1d1fc-36ca-46c1-84ec-14e4aa628f2c" SearchSteps="FuzzySelector, CV" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'INPUT location-autocomp…'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382.4,250.4" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="f7ccf205-5fb8-4985-9023-64e23571a771" Text="[in_Location]" Version="V3">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="sg.jobstreet.com" CVScreenId="d4e708ad-2f79-421b-87b2-be558dc14bbe" CvElementArea="1079, 437, 343, 63" CvType="InputBox" DesignTimeRectangle="1082, 438, 340, 60" DesignTimeScaleFactor="1.25" ElementType="InputBox" FuzzySelectorArgument="&lt;webctrl id='SearchBar__Where' tag='INPUT' type='search' class='snwpn00 snwpn01 snwpn06 snwpn07 snwpn0c l1r118p l1r118b7 l1r118a3 l1r11863 l1r1185 l1r1185f _118d2og0 _118d2og1 _1l99f880 _1l99f881 _1l99f8822 _1l99f88i _1l99f8826 _1l99f8818  l1r11833' placeholder='Enter suburb, city, or region' aaname='Where' /&gt;" Guid="ea36490e-1b3f-4d07-9e9e-34300388c490" InformativeScreenshot="d6978178a40d75f86d88928c4eeb46c6.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Jobs in Singapore - Search Job Vacancies - Career | Jobstreet' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target CVScreenId="d4e708ad-2f79-421b-87b2-be558dc14bbe" CvTextArea="1079, 400, 72, 20" CvTextArgument="Where" CvType="Text" DesignTimeRectangle="1082, 403, 68, 15" ElementType="Text" FuzzySelectorArgument="&lt;webctrl type='' tag='LABEL' class='' aaname='' check:innerText='Where' /&gt;" Guid="324ef13c-1f2a-4fd4-a691-5277e8146ce1" SearchSteps="FuzzySelector, CV" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'BUTTON'" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f7ccf205-5fb8-4985-9023-64e23571a771" Version="V3">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="sg.jobstreet.com" CVScreenId="d672405d-9492-4fde-8098-9d3b33ee00ac" CvElementArea="1429, 435, 120, 66" CvTextArea="1460, 457, 57, 21" CvTextArgument="SEEK" CvType="Button" DesignTimeRectangle="1432, 438, 114, 60" DesignTimeScaleFactor="1.25" ElementType="Button" FuzzySelectorArgument="&lt;webctrl id='searchButton' tag='BUTTON' type='submit' class='snwpn00 snwpn07 l1r11863 l1r118p l1r1185f l1r1185b l1r118gj l1r118gv l1r118z l1r118y l1r1185 l1r118ib l1r1184 l1r118h ov7n3v0 ov7n3v6 _1l99f8819 _1l99f881b l1r11817 l1r11818' aaname='SEEK' check:innerText='SEEK' /&gt;" Guid="7a1cb434-ffd9-4a94-a511-e6a2a15a9e8a" InformativeScreenshot="b00c4afa7007b50cda4ef958fd4dc602.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Jobs in Singapore - Search Job Vacancies - Career | Jobstreet' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target CVScreenId="d672405d-9492-4fde-8098-9d3b33ee00ac" CvElementArea="1429, 435, 120, 66" CvTextArea="1460, 457, 57, 21" CvTextArgument="SEEK" CvType="Button" DesignTimeRectangle="1462, 460, 54, 16" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='SEEK' parentid='searchButton' tag='SPAN' type='' class='snwpn00 l1r1184z l1r118ib _1l99f880 _1l99f882 _1l99f8821 v7shb4 _1l99f88a' check:innerText='SEEK' /&gt;" Guid="932b3485-27ea-48d2-80ae-339b3d471f27" SearchSteps="FuzzySelector, CV" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[dt_ExtractedJobs]" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Job Companies'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column3' Name='Job Companies Url'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;true&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataNextLink' /&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='fulltext' name2='Column3' attr2='href'&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='article' idx='1' /&gt;&lt;webctrl tag='div' idx='4' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='2' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='span' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NExtractData_1" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="f7ccf205-5fb8-4985-9023-64e23571a771" Version="V4">
+                      <uix:NExtractData.NextLink>
+                        <uix:TargetAnchorable BrowserURL="sg.jobstreet.com/software-engineer-jobs/in-Singapore" CVScreenId="af12d334-3612-49b0-ba73-34b5743e8525" CvTextArea="582, 784, 48, 17" CvTextArgument="Next" CvType="Text" DesignTimeRectangle="583, 779, 47, 26" DesignTimeScaleFactor="1.25" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Next' parentid='app' parentname='sticky-save-search-desktop' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Next' parentid='app' parentname='sticky-save-search-desktop' tag='SPAN' type='' class='snwpn00 l1r118ef' check:innerText='Next' /&gt;" Guid="a2612acd-a6af-42db-b58b-31452fa78582" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Software Engineer Jobs in Singapore - Jan 2025 | Jobstreet' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                      </uix:NExtractData.NextLink>
+                      <uix:NExtractData.Target>
+                        <uix:TargetAnchorable BrowserURL="https://sg.jobstreet.com/software-engineer-jobs/in-Singapore" DesignTimeRectangle="158, -664, 593, 14629" DesignTimeScaleFactor="1.25" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;section&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div' parentid='app' parentname='sticky-save-search-desktop' tag='DIV' /&gt;" Guid="7e50de3a-978c-4d37-b568-8d738125eb06" InformativeScreenshot="7bebb6a9186cd085c75a6c2650ead3b7.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Software Engineer Jobs in Singapore - Jan 2025 | Jobstreet' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                      </uix:NExtractData.Target>
+                    </uix:NExtractData>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'sg.jobstreet.com/Junior…'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382.4,250.4" sap2010:WorkflowViewState.IdRef="NTypeInto_4" InteractionMode="HardwareEvents" ScopeIdentifier="f7ccf205-5fb8-4985-9023-64e23571a771" Text="https://sg.jobstreet.com/career-advice" Version="V4">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="sg.jobstreet.com/Junior-Software-Engineer-jobs/in-Singapore" CVScreenId="1aeaa564-517e-4dd5-a07e-35badc01c8cd" CvElementArea="159, 65, 1458, 45" CvType="InputBox" DesignTimeRectangle="205, 72, 1322, 31" DesignTimeScaleFactor="1.25" ElementType="InputBox" FullSelectorArgument="&lt;ctrl name='Junior Software Engineer Jobs in Singapore - Feb 2025 (Page 8) |*' role='pane' /&gt;&lt;ctrl name='Address and search bar' role='editable text' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Junior Software Engineer Jobs in Singapore - Feb 2025 (Page 8) |*' role='pane' /&gt;&lt;ctrl name='Address and search bar' role='editable text' automationid='' /&gt;" Guid="81727bd8-b1c2-4bc5-a970-93ae50abf8c6" InformativeScreenshot="ce460849bd7cbb2f8a63894c1d6a7274.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='Junior Software Engineer Jobs in Singapore - Feb 2025 (Page 8) |*' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                              <uix:Target DesignTimeRectangle="165, 72, 31, 31" ElementType="Button" FullSelectorArgument="&lt;ctrl name='Junior Software Engineer Jobs in Singapore - Feb 2025 (Page 8) |*' role='pane' /&gt;&lt;ctrl name='View site information' role='menu button' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Junior Software Engineer Jobs in Singapore - Feb 2025 (Page 8) |*' role='pane' /&gt;&lt;ctrl name='View site information' role='menu button' automationid='' /&gt;" Guid="dc5b5329-750a-4093-8ad0-6c8792495490" SearchSteps="Selector, FuzzySelector" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Explore salaries'" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NClick_3" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f7ccf205-5fb8-4985-9023-64e23571a771" Version="V4">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="sg.jobstreet.com/career-advice" CVScreenId="e95f333e-5da0-42ae-b539-7b0f03c6f148" CvTextArea="705, 454, 155, 26" CvTextArgument="Explore salaries" CvType="Text" DesignTimeRectangle="706, 457, 153, 16" DesignTimeScaleFactor="1.25" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Explore salaries' parentid='app' tag='SPAN' type='' class='mwre990 u0b8ch4z zpvkml0 zpvkml1 zpvkml21 iu9lmh4 zpvkmla' check:innerText='Explore salaries' /&gt;" Guid="47d4cf07-2a76-4111-bafc-aef2639e521f" InformativeScreenshot="e9944f1fc8a646c93330fadccdd67470.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Career Advice – Jobstreet Singapore' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'INPUT job-title-autocom…'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382.4,250.4" sap2010:WorkflowViewState.IdRef="NTypeInto_3" ScopeIdentifier="f7ccf205-5fb8-4985-9023-64e23571a771" Text="[CurrentRole]" Version="V3">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="sg.jobstreet.com/career-advice/explore-salaries" CVScreenId="94a1febd-f489-4d9e-aba8-92725adcd1c9" CvElementArea="769, 777, 377, 65" CvType="InputBox" DesignTimeRectangle="773, 779, 311, 60" DesignTimeScaleFactor="1.25" ElementType="InputBox" FuzzySelectorArgument="&lt;webctrl id='roleAutoSuggest' tag='INPUT' type='text' class='mwre990 mwre991 mwre996 mwre997 mwre99c u0b8chp u0b8chb7 u0b8ch63 u0b8ch5 u0b8ch5f _1in1xet0 _1in1xet1 zpvkml0 zpvkml1 zpvkml21 zpvkmli zpvkml26 zpvkml18  u0b8ch33' placeholder='E.g. nurse, plumber, teacher...' aaname='Enter a role' /&gt;" Guid="f515f2d1-e439-4faf-9e87-aab2d27d4b70" InformativeScreenshot="09670f785b2534488730af351c04002e.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Explore salaries – Jobstreet Singapore' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target CVScreenId="94a1febd-f489-4d9e-aba8-92725adcd1c9" CvTextArea="771, 741, 116, 20" CvTextArgument="Enter a role" CvType="Text" DesignTimeRectangle="773, 743, 114, 16" ElementType="Text" FuzzySelectorArgument="&lt;webctrl type='' tag='LABEL' class='' aaname='' check:innerText='Enter a role' /&gt;" Guid="05e4e7f8-edfd-4f68-a298-3440bfc0adb0" SearchSteps="FuzzySelector, CV" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Search'" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NClick_4" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f7ccf205-5fb8-4985-9023-64e23571a771" Version="V4">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="sg.jobstreet.com/career-advice/explore-salaries" CVScreenId="089db82b-f21c-4cab-8bc2-e36f02bd7605" CvElementArea="1170, 693, 378, 66" CvTextArea="1255, 715, 210, 25" CvTextArgument="Compare your salary" CvType="Button" DesignTimeRectangle="1174, 695, 372, 60" DesignTimeScaleFactor="1.25" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aria-label='Compare your salary' tag='A' type='' class='mwre990 u0b8ch63 u0b8chp u0b8ch5f u0b8ch5b u0b8chgj u0b8chgv u0b8chz u0b8chy u0b8ch5 u0b8chib u0b8ch4 u0b8chh _1qxx7o0 _1qxx7o6 zpvkml18 zpvkml1a u0b8ch2p u0b8ch2q' aaname='Compare your salary' check:innerText='Compare your salary' /&gt;" Guid="03afa6a2-25da-4e17-8844-c378d1d08795" InformativeScreenshot="e3e267b8e0fc7953b83a69bd16f89571.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Explore salaries – Jobstreet Singapore' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[dt_ExtractedAverage]" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='CV' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Location' ReferenceIdx='0' Name='Location'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Average' ReferenceIdx='1' Name='Average' IsDeleted='true'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='salary' ReferenceIdx='2' Name='Average Salary'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Job ads' ReferenceIdx='3' Name='Job ads'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table table_source='CV' /&gt;" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NExtractData_2" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="f7ccf205-5fb8-4985-9023-64e23571a771" Version="V4">
+                      <uix:NExtractData.Target>
+                        <uix:TargetAnchorable BrowserURL="sg.jobstreet.com/career-advice/role/software-engineer/salary" CVScreenId="7e1981dc-b4db-4492-9692-b4b9d216165c" CvElementArea="386, 289, 1156, 736" CvType="Table" DesignTimeRectangle="386, 289, 1156, 736" DesignTimeScaleFactor="1.25" ElementType="Table" Guid="fe4be06b-1788-437c-b741-4e1a602519ff" InformativeScreenshot="3a0ab586075b079441a80380d4ac74f4.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Software Engineer Salary in Singapore (January, 2025) – Jobstreet' /&gt;" SearchSteps="CV" TargetType="ComputerVisionBased" Version="V4" Visibility="Interactive" />
+                      </uix:NExtractData.Target>
+                    </uix:NExtractData>
+                    <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[dt_ExtractedUrl]" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Job Location Url'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;true&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='href'&gt;&lt;webctrl tag='div' idx='3' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='span' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NExtractData_3" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="f7ccf205-5fb8-4985-9023-64e23571a771" Version="V4">
+                      <uix:NExtractData.Target>
+                        <uix:TargetAnchorable BrowserURL="https://sg.jobstreet.com/career-advice/role/software-engineer/salary?source=exploreSalaries&amp;salary=3600" DesignTimeRectangle="371, -1846, 1175, 4611" DesignTimeScaleFactor="1.25" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div' parentid='navigation-tabs-sticky' tag='DIV' /&gt;" Guid="f688e8ff-dfa3-4a3b-8993-a4d7006277ad" InformativeScreenshot="ebccd6c966c1cf62d97d963f5ae60917.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Software Engineer Salary in Singapore (January, 2025) – Jobstreet' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                      </uix:NExtractData.Target>
+                    </uix:NExtractData>
+                    <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[dt_ExtractedSalaries]" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Structured' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column0' Name='Average Salary'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract&gt;&lt;column exact='1' name='Column0' attr='fulltext'&gt;&lt;webctrl tag='span' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="382.4,189.6" sap2010:WorkflowViewState.IdRef="NExtractData_4" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="f7ccf205-5fb8-4985-9023-64e23571a771" Version="V4">
+                      <uix:NExtractData.Target>
+                        <uix:TargetAnchorable BrowserURL="https://sg.jobstreet.com/career-advice/role/software-engineer/salary?source=exploreSalaries&amp;salary=3600" DesignTimeRectangle="371, 593, 1175, 19" DesignTimeScaleFactor="1.25" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;main&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div' parentid='navigation-tabs-sticky' tag='DIV' /&gt;" Guid="8d5ab1f6-a63a-4af2-8810-f1fc60f46296" InformativeScreenshot="30d3719beac67e3d0f077649018c32f9.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Software Engineer Salary in Singapore (January, 2025) – Jobstreet' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" />
+                      </uix:NExtractData.Target>
+                    </uix:NExtractData>
+                    <ui:MergeDataTable Destination="[dt_ExtractedAverage]" DisplayName="Merge Data Table" sap:VirtualizedContainerService.HintSize="382.4,166.4" sap2010:WorkflowViewState.IdRef="MergeDataTable_1" MissingSchemaAction="Add" Source="[dt_ExtractedUrl]" />
+                    <ui:MergeDataTable Destination="[dt_ExtractedSalaries]" DisplayName="Merge Data Table" sap:VirtualizedContainerService.HintSize="382.4,166.4" sap2010:WorkflowViewState.IdRef="MergeDataTable_2" MissingSchemaAction="Add" Source="[dt_ExtractedAverage]" />
+                    <ui:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[dt_ExtractedJobs]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="382.4,148" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[currentRole + &quot; Companies_JobStreet&quot;]" WorkbookPath="JobSalaries_JobStreet.xls" />
+                    <ui:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[dt_ExtractedSalaries]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="382.4,148" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="[currentRole + &quot; Salaries_JobStreet&quot;]" WorkbookPath="JobSalaries_JobStreet.xls" />
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Home'" sap:VirtualizedContainerService.HintSize="382.4,180.8" sap2010:WorkflowViewState.IdRef="NClick_5" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f7ccf205-5fb8-4985-9023-64e23571a771" Version="V4">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="sg.jobstreet.com/career-advice/role/software-engineer/salary" CVScreenId="65fa0e5d-e0a0-44e8-ac93-bbe63ba79f57" CvTextArea="385, 217, 97, 17" CvTextArgument="Job search" CvType="Text" DesignTimeRectangle="386, 215, 96, 23" DesignTimeScaleFactor="1.25" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Job search' tag='SPAN' type='' class='mwre990 _8ntuyu9' check:innerText='Job search' /&gt;" Guid="b2cf9e6e-2d86-46e3-9338-8681c6bc2f0f" InformativeScreenshot="7853e1300ca9d03a5dff75003d554bc1.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Software Engineer Salary in Singapore (January, 2025) – Jobstreet' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ForEach.Body>
+            </ui:ForEach>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAEnQAABJ0Ad5mH3gAAAE+SURBVDhPY0AFDUx8lvVRPOYNx3gtG77xWTb+B9FcZo1HeSwaw0HyUIWYgN+0QYnXouEMEP8HYZBmGIaJAQ07zW/WrAjVggD8Vs3KvKYNL9E1grBN0kI4G2wIUJ2ARYMCVCsINDCBTMamGYSP3/6PaYhFwym4d/gsGqNxaQbhmLYzWA2BhAkQ8Fg2ngUJOuZs+e9bceB/VOvZ/yXzn//vXPcWrBGE0Q2BumIr2ABey8afMJOxYZhmDJdYNDwCGwBTSIwLkA3hsWj4CjYA6IK/MEOwYYIuIDcMuC0btoANAKU8smLBsjEUbAA56YDbvOEkA8N/RqgBwJQITJ5Ep0SL+heCNg1yUK0IADKEx7ThLEQRqkEwMZBLBaxa5KFasACHBhaghkhui4bNQA3Pgbb9A9EgPjjlAeWhKqkFGBgAVHmIdmnjAzUAAAAASUVORK5CYII=" InformativeScreenshot="6b2cc621f88e0a4bc27b19d3ec3909ce.jpg" Selector="&lt;html app='chrome.exe' title='Jobs in Singapore - Search Job Vacancies - Career | Jobstreet' /&gt;" Title="Jobs in Singapore - Search Job Vacancies - Career | Jobstreet" Url="https://sg.jobstreet.com/?gad_source=1&amp;gclid=CjwKCAiA-ty8BhA_EiwAkyoa35H6Fu7AzZf4CHdalwoHSLubyyFeE59u0W2xmFmp-polHBg6G9oADBoCb1oQAvD_BwE&amp;pem=google&amp;tracking=DAC-SG-GGL-pmax_master_jdv&amp;utm_campaign=sg-c-ao-%5Baw%5D_jssg_google_pmax_prospecting_master_jdv_traffic_ao_phar_branding&amp;utm_medium=pmax&amp;utm_source=google" Version="V1" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>
